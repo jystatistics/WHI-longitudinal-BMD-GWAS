@@ -1,5 +1,6 @@
-# 2026-11-25. Revised GWAS figures from the rebuilt TrajGWAS (summary statistics only).
-#   Fig 1  hip   Manhattan: rows = mean (beta) / within-subject variability (tau); columns = Black, Hispanic, AI/AN
+# 2026-11-25, updated 2026-11-30; 2026-12-10 hip figures only; 2026-12-10b two-line panel titles in S3/S5 (were clipped) (spine: 12_figures_clean.R), new panel titles. Revised GWAS figures from the TrajGWAS results (summary statistics only).
+#   Fig 1  hip   Manhattan: rows = mean (beta) / within-subject variability (tau); columns = Black, Hispanic (as Fig 2)
+#   Fig S5 hip   Manhattan for AI/AN women (moved out of Fig 1): mean and variability side by side
 #   Fig 2  spine Manhattan: Black, Hispanic (AI/AN spine not analysed: null model could not be estimated)
 #   Fig S3 / S4: matching QQ plots with genomic inflation (lambda)
 # QC (group-specific, from 13_group_qc.R): MAF >= 0.01, MAC >= 20, HWE P >= 1e-6. P-values = TrajGWAS score test with saddlepoint approximation.
@@ -41,24 +42,25 @@ qq <- function(p, main) {
   points(e[k], o[k], pch = 20, cex = 0.3, col = "#3B4A6B"); abline(0, 1, col = "#C0392B", lwd = 0.8)
   legend("topleft", bty = "n", cex = 0.75, legend = as.expression(bquote(lambda[GC] == .(sprintf("%.2f", lam(p))))))
 }
-draw <- function(file, groups, outcome, fun) {
+draw <- function(file, groups, outcome, fun, w = 7.5, horiz = FALSE, wrap = FALSE) {   # horiz: one group, mean and variability side by side; wrap: two-line titles
   for (dev in c("tiff", "png")) {
-    f <- file.path(OUT, paste0(file, ".", dev)); w <- 7.5; h <- 5.2
+    f <- file.path(OUT, paste0(file, ".", dev)); h <- if (horiz) 2.6 else 5.2
     if (dev == "tiff") agg_tiff(f, width = w, height = h, units = "in", res = 300, compression = "lzw") else agg_png(f, width = w, height = h, units = "in", res = 150)
-    par(mfrow = c(2, length(groups)), mar = c(3.0, 3.2, 1.8, 0.6), mgp = c(1.9, 0.5, 0), tcl = -0.25)
+    par(mfrow = if (horiz) c(1, 2) else c(2, length(groups)), mar = c(3.0, 3.2, if (wrap) 2.6 else 1.8, 0.6), mgp = c(1.9, 0.5, 0), tcl = -0.25)
+    if (horiz) par(cex = 0.83)   # same text size as the 2-row layouts
     for (row in c("betapval", "taupval")) for (g in groups) {
       d <- DATA[[paste0(g, "_", outcome)]]
-      ttl <- sprintf("%s%s: %s", lab[[g]], if (g == "black") "" else " (exploratory)", if (row == "betapval") "mean BMD" else "BMD variability")
+      ttl <- sprintf("%s%s: %s", lab[[g]], if (g == "black") "" else " (exploratory)", if (row == "betapval") "average BMD across visits" else "visit-to-visit variability")
+      if (wrap) ttl <- sub(": ", ":\n", ttl, fixed = TRUE)
       fun(d, row, ttl)
     }
     dev.off()
   }
   cat("written", file, "\n")
 }
-sets <- c("black_hipbmd", "hispanic_hipbmd", "ai_an_hipbmd", "black_spinebmd", "hispanic_spinebmd")
+sets <- c("black_hipbmd", "hispanic_hipbmd", "ai_an_hipbmd")
 DATA <- setNames(lapply(sets, load_set), sets)
-draw("Fig1_Manhattan_hip",  c("black", "hispanic", "ai_an"), "hipbmd",   manh)
-draw("Fig2_Manhattan_spine", c("black", "hispanic"),         "spinebmd", manh)
-draw("FigS3_QQ_hip",        c("black", "hispanic", "ai_an"), "hipbmd",   function(d, col, main) qq(d[[col]], main))
-draw("FigS4_QQ_spine",      c("black", "hispanic"),          "spinebmd", function(d, col, main) qq(d[[col]], main))
+draw("Fig1_Manhattan_hip",  c("black", "hispanic"),          "hipbmd",   manh)
+draw("FigS5_Manhattan_hip_AIAN", c("ai_an"),                 "hipbmd",   manh, horiz = TRUE, wrap = TRUE)
+draw("FigS3_QQ_hip",        c("black", "hispanic", "ai_an"), "hipbmd",   function(d, col, main) qq(d[[col]], main), wrap = TRUE)
 cat("\nFigures in", OUT, "\n")

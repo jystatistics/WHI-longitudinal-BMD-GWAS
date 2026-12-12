@@ -55,6 +55,13 @@ All jobs were run on a SLURM cluster. Set the paths in `config.sh`, replace `YOU
 | 16 | `08_submit_trajgwas.sh leads` | Group-specific QC (`13_group_qc.R`), lead loci, Wald tests |
 | 17 | `04_fhs_lookup/16a_fhs_prep.sh` → `16c_fhs_run.sh` → `16e_fhs_summary.R` | FHS look-up |
 | 18 | `08_submit_trajgwas.sh figures`; `05_results_tables_figures/*.R` | Figures and tables |
+| 19 | `06_sensitivity_checks/30a_related.R`, `36a_drop.R`, `36b_compare.R` | Relatedness within each analytic sample (PLINK IBD), unrelated subsets and their reruns (S11 Table) |
+| 20 | `06_sensitivity_checks/37a_identity.R`, `37b_pheno.R`, `37c_compare.R`, `38_summary.R` | Duplicate records that came from two different people (excluded from all analyses), rs4233949 in batches with R² ≥ 0.8, final reruns and summary |
+
+Hip and spine use the same scripts; the lumbar spine analyses use the `*_clean.R` versions, which read the
+spine phenotype files rebuilt with `02_phenotype/build_pheno_files.R`. Final figures: `12_figures_hip.R`
+(Fig 1, S3 Fig, S5 Fig) and `12_figures_clean.R` (Fig 2, S4 Fig). The regional check around rs4233949 uses
+±400 kb (chr2:54,259,707–55,059,707, GRCh37).
 
 `10_wald_select.R` and `10b_wald_table.R` are an earlier Wald step (top 10 variants per test) kept for
 completeness; the published lead tables come from steps 16 and 18.

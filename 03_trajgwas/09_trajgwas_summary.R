@@ -20,7 +20,7 @@ for (s in sets) {
     n_joint_5e8 = sum(q$jointpval < 5e-8), n_joint_1e6 = sum(q$jointpval < 1e-6),
     n_beta_5e8 = sum(q$betapval < 5e-8, na.rm = TRUE), n_tau_5e8 = sum(q$taupval < 5e-8, na.rm = TRUE))
   tops[[s]] <- cbind(set = s, head(q[order(jointpval)], 30))
-  r <- q[chr == 2 & pos >= 54400000 & pos <= 55200000]   # SPTBN1 (hg19 chr2:54.68-54.90 Mb) +/- ~300 kb
+  r <- q[chr == 2 & pos >= 54259707 & pos <= 55059707]   # rs4233949 (hg19 chr2:54,659,707) +/- 400 kb
   sptb[[s]] <- data.table(set = s, n_variants = nrow(r),
     min_joint = if (nrow(r)) min(r$jointpval) else NA, snp_min_joint = if (nrow(r)) r$snpid[which.min(r$jointpval)] else NA,
     min_beta = if (nrow(r)) min(r$betapval, na.rm = TRUE) else NA, min_tau = if (nrow(r)) min(r$taupval, na.rm = TRUE) else NA,

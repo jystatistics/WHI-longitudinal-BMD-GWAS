@@ -7,7 +7,7 @@ for (s in sets) {
   d <- rbindlist(lapply(file.path(B, s, sprintf("chr%d.pval.txt", 1:22)), fread))
   for (v in c("maf", "hwepval", "betapval", "taupval", "jointpval")) set(d, j = v, value = suppressWarnings(as.numeric(d[[v]])))
   d <- d[maf >= 0.01 & hwepval >= 1e-6 & is.finite(jointpval)]
-  r <- d[chr == 2 & pos >= 54400000 & pos <= 55200000]
+  r <- d[chr == 2 & pos >= 54259707 & pos <= 55059707]
   ids <- unique(c(head(d[order(betapval)], 10)$snpid, head(d[order(taupval)], 10)$snpid, head(d[order(jointpval)], 10)$snpid,
                   r[which.min(betapval)]$snpid, r[which.min(taupval)]$snpid, r[which.min(jointpval)]$snpid))
   writeLines(ids, file.path(B, "summary", paste0("wald_snps_", s, ".txt")))

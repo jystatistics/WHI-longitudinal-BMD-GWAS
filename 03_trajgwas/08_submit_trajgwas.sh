@@ -44,6 +44,6 @@ leads)
     WALD=$L sbatch --array=$A --job-name=traj_wald 07_trajgwas_run.sh $g $o $pheno
   done <<< "$SETS" ;;
 figures)
-  $SBATCH_R --wrap="$R_ENV; Rscript 12_figures.R" ;;
+  $SBATCH_R --wrap="$R_ENV; Rscript 12_figures_hip.R; Rscript 12_figures_clean.R" ;;
 *) echo "usage: bash 08_submit_trajgwas.sh full | lookup | leads | figures"; exit 1 ;;
 esac

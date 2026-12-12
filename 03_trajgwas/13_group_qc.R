@@ -63,7 +63,7 @@ for (r in seq_len(nrow(sets))) {
   fwrite(ld[, .(set, test, chr, pos, snpid, allele1, allele2, maf_grp, mac, hwe_grp, betapval, betadir, taupval, taudir)], file.path(S, paste0("leads_", s, ".csv")))
   writeLines(unique(ld$snpid), file.path(S, paste0("wald_leads_", s, ".txt")))
   fwrite(q[, .(key)], file.path(S, paste0("qcpass_", s, ".txt")), col.names = FALSE)
-  r2 <- q[chr == 2 & pos >= 54400000 & pos <= 55200000]
+  r2 <- q[chr == 2 & pos >= 54259707 & pos <= 55059707]
   cat(sprintf("%s: %d women; SPTBN1 region after group QC: %d SNPs, min beta p %.3g, min tau p %.3g\n", s, length(ids), nrow(r2), min(r2$betapval, na.rm = TRUE), min(r2$taupval, na.rm = TRUE)))
   rm(d, q, fq, hw); gc()
 }
